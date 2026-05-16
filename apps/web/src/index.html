@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exposure Concentration Review</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">ER</div>
+          <div>
+            <h1>Exposure Review</h1>
+            <p>Concentration with evidence</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary workflow">
+          <button class="nav-item active" type="button" data-section-target="dashboard">Review</button>
+          <button class="nav-item" type="button" data-section-target="import">Upload</button>
+          <button class="nav-item" type="button" data-section-target="review">Resolve</button>
+          <button class="nav-item" type="button" data-section-target="scenario">Shock Test</button>
+        </nav>
+
+        <div class="connection">
+          <span>API</span>
+          <code id="api-origin">http://127.0.0.1:4000</code>
+          <details>
+            <summary>Bearer token</summary>
+            <input id="api-token" type="password" autocomplete="off" placeholder="Optional token">
+            <div class="button-row">
+              <button id="save-api-token" class="secondary small" type="button">Save</button>
+              <button id="clear-api-token" class="secondary small" type="button">Clear</button>
+            </div>
+          </details>
+          <span id="auth-status" class="status-text">Development access</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="page-head">
+          <div>
+            <h2>Exposure Concentration Review</h2>
+            <p>Upload data, resolve counterparties, review true exposure by legal entity and parent group, then export the evidence.</p>
+          </div>
+          <div class="button-row">
+            <button id="run-exact" class="secondary" type="button">Run LEI Match</button>
+            <button id="run-fuzzy" class="secondary" type="button">Run Name Match</button>
+            <button id="refresh" class="primary" type="button">Refresh</button>
+          </div>
+        </header>
+
+        <section class="section active" data-section="dashboard">
+          <div id="dashboard-summary" class="metrics"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Workflow</h3>
+                <p>Only these steps matter for the first product.</p>
+              </div>
+            </div>
+            <div id="dashboard-workflow" class="workflow-strip"></div>
+          </div>
+
+          <div class="two-column">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Top Legal-Entity Concentration</h3>
+                  <p>Direct resolved exposure.</p>
+                </div>
+              </div>
+              <div id="dashboard-exposures" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>What Needs Attention</h3>
+                  <p>Things that reduce trust in the output.</p>
+                </div>
+              </div>
+              <div id="dashboard-attention" class="stack-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Parent Group Concentration</h3>
+                <p>Ultimate-parent rollup using ownership relationships.</p>
+              </div>
+            </div>
+            <div id="dashboard-parent-exposures" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Evidence Report</h3>
+                <p>Export the current concentration view with assumptions, warnings, and integrity metadata.</p>
+              </div>
+              <div class="button-row">
+                <button id="export-exposure-report" class="secondary" type="button">Export HTML</button>
+                <button id="export-exposure-report-json" class="secondary" type="button">Export JSON</button>
+                <button id="save-exposure-report" class="primary" type="button">Save Artifact</button>
+              </div>
+            </div>
+            <div id="report-status" class="inline-status">No report saved in this browser session.</div>
+          </div>
+        </section>
+
+        <section class="section" data-section="import">
+          <div id="import-summary" class="metrics"></div>
+
+          <div class="two-column">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>1. Upload Client Data</h3>
+                  <p>Counterparties and exposure rows from internal systems.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Source name
+                  <input id="import-source" type="text" value="client-upload">
+                </label>
+                <label>
+                  Counterparties CSV
+                  <input id="counterparty-file" type="file" accept=".csv,text/csv">
+                </label>
+                <label>
+                  Exposures CSV
+                  <input id="exposure-file" type="file" accept=".csv,text/csv">
+                </label>
+                <div class="button-row">
+                  <button id="run-import" class="primary" type="button">Import Client CSV</button>
+                  <button id="download-counterparty-template" class="secondary" type="button">Counterparty Template</button>
+                  <button id="download-exposure-template" class="secondary" type="button">Exposure Template</button>
+                </div>
+                <span id="import-status" class="inline-status">Ready</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>2. Upload LEI Ownership Data</h3>
+                  <p>Legal entities and parent relationships.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Source name
+                  <input id="reference-import-source" type="text" value="gleif-upload">
+                </label>
+                <label>
+                  Legal entities CSV
+                  <input id="reference-entity-file" type="file" accept=".csv,text/csv">
+                </label>
+                <label>
+                  Ownership relationships CSV
+                  <input id="reference-relationship-file" type="file" accept=".csv,text/csv">
+                </label>
+                <div class="button-row">
+                  <button id="run-reference-import" class="primary" type="button">Import Reference CSV</button>
+                  <button id="download-reference-entity-template" class="secondary" type="button">Entity Template</button>
+                  <button id="download-reference-relationship-template" class="secondary" type="button">Relationship Template</button>
+                </div>
+                <span id="reference-import-status" class="inline-status">Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Import History</h3>
+                <p>Validation errors appear here before data is trusted.</p>
+              </div>
+            </div>
+            <div id="import-history" class="stack-list"></div>
+          </div>
+        </section>
+
+        <section class="section" data-section="review">
+          <div id="resolution-summary" class="metrics"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Resolve Counterparties</h3>
+                <p>Approve only when the legal entity evidence is good enough for exposure attribution.</p>
+              </div>
+              <span id="candidate-status" class="inline-status">Ready</span>
+            </div>
+            <div id="candidate-list" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Counterparties</h3>
+                <p>Source records and current resolution status.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Provided LEI</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="counterparty-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-section="scenario">
+          <div id="shock-summary" class="metrics"></div>
+
+          <div class="two-column">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Run Shock Test</h3>
+                  <p>Select an entity or group and calculate impacted exposure.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Entity or group
+                  <select id="scenario-entity"></select>
+                </label>
+                <label>
+                  Direction
+                  <select id="scenario-direction">
+                    <option value="BOTH">Both directions</option>
+                    <option value="INBOUND">Inbound only</option>
+                    <option value="OUTBOUND">Outbound only</option>
+                  </select>
+                </label>
+                <label>
+                  Max depth
+                  <input id="scenario-depth" type="number" min="1" max="5" value="2">
+                </label>
+                <fieldset>
+                  <legend>Relationship types</legend>
+                  <label><input type="checkbox" name="scenario-rel" value="DIRECT_ACCOUNTING_PARENT" checked> Direct parent</label>
+                  <label><input type="checkbox" name="scenario-rel" value="ULTIMATE_ACCOUNTING_PARENT" checked> Ultimate parent</label>
+                  <label><input type="checkbox" name="scenario-rel" value="INTERNATIONAL_BRANCH_OF"> Branch</label>
+                  <label><input type="checkbox" name="scenario-rel" value="FUND_MANAGED_BY"> Fund manager</label>
+                </fieldset>
+                <button id="run-scenario" class="primary" type="button">Run Shock Test</button>
+                <span id="scenario-status" class="inline-status">Not run</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Impact</h3>
+                  <p>Impacted exposure and explainable propagation paths.</p>
+                </div>
+              </div>
+              <div id="scenario-results" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside id="claim-drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <h3 id="drawer-title">Concentration Explanation</h3>
+            <p id="drawer-subtitle">No item selected</p>
+          </div>
+          <button id="close-drawer" class="icon-only" type="button" title="Close">X</button>
+        </div>
+        <div id="drawer-content" class="drawer-content"></div>
+      </div>
+    </aside>
+
+    <script type="module" src="./focused-app.js"></script>
+  </body>
+</html>

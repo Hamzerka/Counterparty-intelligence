@@ -1,0 +1,5 @@
+source_system,source_record_id,display_name,country,address,provided_lei
+treasury,CP-001,Example Bank AG,DE,"Taunusanlage 12, Frankfurt",529900T8BM49AURSDO55
+treasury,CP-002,Northstar Manufacturing Ltd,GB,"10 King William Street, London",5493001KJTIIGC8Y1R12
+treasury,CP-003,Example Bank Frankfurt Branch,DE,"Frankfurt am Main",
+treasury,CP-004,Northstar Manufactring Ltd,GB,"10 King William Street, London",

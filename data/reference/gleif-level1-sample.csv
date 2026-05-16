@@ -1,0 +1,5 @@
+LEI,Entity.LegalName,Entity.LegalAddress.Country,Entity.LegalForm.EntityLegalFormCode,Entity.EntityStatus,Registration.RegistrationStatus,Registration.LastUpdateDate
+529900T8BM49AURSDO55,Example Bank AG,DE,6QQB,ACTIVE,ISSUED,2026-04-29T00:00:00Z
+213800D1EI4B9WTWWD28,Example Bank Holding SE,DE,SE,ACTIVE,ISSUED,2026-04-29T00:00:00Z
+5493001KJTIIGC8Y1R12,Northstar Manufacturing Ltd,GB,H0PO,ACTIVE,ISSUED,2026-04-29T00:00:00Z
+

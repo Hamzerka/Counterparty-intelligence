@@ -1,0 +1,5 @@
+source_system,source_record_id,counterparty_source_record_id,exposure_type,exposure_measure,amount,currency,as_of_date
+treasury,EXP-001,CP-001,DEPOSIT,OUTSTANDING,25000000,EUR,2026-04-29
+treasury,EXP-002,CP-002,RECEIVABLE,OUTSTANDING,4250000,GBP,2026-04-29
+treasury,EXP-003,CP-003,DEPOSIT,OUTSTANDING,6000000,EUR,2026-04-29
+

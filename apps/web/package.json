@@ -1,0 +1,9 @@
+{
+  "name": "@counterparty-intel/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --preserve-symlinks --preserve-symlinks-main server.mjs"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "counterparty-intel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Counterparty, ownership, issuer, and exposure intelligence platform.",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "check": "node --preserve-symlinks --preserve-symlinks-main scripts/check-workspace.mjs",
+    "prod:check": "node --preserve-symlinks --preserve-symlinks-main scripts/prod-env-check.mjs",
+    "test": "node --preserve-symlinks --preserve-symlinks-main tests/run-tests.mjs",
+    "db:migrate": "node --preserve-symlinks --preserve-symlinks-main scripts/db-migrate.mjs",
+    "db:smoke": "node --preserve-symlinks --preserve-symlinks-main scripts/db-smoke.mjs",
+    "api:dev": "node --preserve-symlinks --preserve-symlinks-main apps/api/src/server.mjs",
+    "web:dev": "node --preserve-symlinks --preserve-symlinks-main apps/web/server.mjs",
+    "dev:reset": "node --preserve-symlinks --preserve-symlinks-main scripts/reset-local-store.mjs",
+    "dev:seed": "npm run gleif:sample && npm run ingest:sample",
+    "gleif:sample": "node --preserve-symlinks --preserve-symlinks-main services/gleif-ingestion/src/ingest-local.mjs",
+    "ingest:sample": "node --preserve-symlinks --preserve-symlinks-main services/client-ingestion/src/ingest-sample.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.20.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

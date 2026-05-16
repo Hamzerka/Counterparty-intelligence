@@ -1,0 +1,9 @@
+{
+  "name": "@counterparty-intel/client-ingestion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sample": "node --preserve-symlinks --preserve-symlinks-main src/ingest-sample.mjs"
+  }
+}
